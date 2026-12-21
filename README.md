@@ -23,7 +23,7 @@ Bundle ID は `tech.web-apps.vitalwire`、チーム N39449B642。iPhone のみ�
 
 ## ビルド
 
-リポジトリは非公開なので、GitHub Actions は使わない（Gaudget と同じ）。
+ビルドは Xcode Cloud で行う（Gaudget と同じ）。GitHub Actions は使っていない。
 
 - **手元:** Mac で `xcodegen generate` して `Vitalwire.xcodeproj` を開く。テストは ⌘U（`VitalCore` のテスト）
 - **Xcode Cloud:** main が変わったときだけ動かし、Archive して TestFlight の内部テストへ送る。クローン直後に `ci_scripts/ci_post_clone.sh` が XcodeGen（版を固定し、ハッシュを確認）で `.xcodeproj` を作る
