@@ -1,0 +1,76 @@
+name: Vitalwire
+options:
+  bundleIdPrefix: tech.web-apps.vitalwire
+  # The code's text is English; Japanese comes from ja.lproj
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_VERSION: "5.0"
+    # Bundle ID of the app. Cannot change once the app is registered in App Store Connect
+    VITALWIRE_APP_BUNDLE_ID: tech.web-apps.vitalwire
+    # Apple Developer Program team ID (not a secret). Automatic signing uses it, in Xcode and in Xcode Cloud
+    APP_STORE_TEAM_ID: "N39449B642"
+packages:
+  # The logic without UI or HealthKit (Core/). Its tests run in the Vitalwire scheme's test action,
+  # or alone with `swift test --package-path Core`
+  VitalCore:
+    path: Core
+targets:
+  Vitalwire:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/App
+      - Sources/Assets.xcassets
+      - path: Apps/Vitalwire/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    dependencies:
+      - package: VitalCore
+      - sdk: HealthKit.framework
+    info:
+      path: Apps/Vitalwire/Info.plist
+      properties:
+        CFBundleDisplayName: Vitalwire
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Only HTTPS through URLSession (exempt), so no export-compliance question in App Store Connect
+        ITSAppUsesNonExemptEncryption: false
+        # Read only; the app never writes to Health
+        NSHealthShareUsageDescription: Vitalwire reads the Health data you choose and sends it to the server you set up. Nothing is sent anywhere else.
+        # Health data lives on iPhone, so the App Store offers the app only to devices with HealthKit
+        UIRequiredDeviceCapabilities: [healthkit]
+        # Background refresh about once an hour, besides Health's own background delivery
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [tech.web-apps.vitalwire.refresh]
+        # Plain http only to servers on the local network (a collector at home); everything else needs HTTPS
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Vitalwire uses the local network to send Health data to a server on it.
+        CFBundleLocalizations: [en, ja]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VITALWIRE_APP_BUNDLE_ID)
+        CODE_SIGN_ENTITLEMENTS: Entitlements/Vitalwire.entitlements
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(APP_STORE_TEAM_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  # The app. Shared, so Xcode Cloud can use it. Test runs the VitalCore tests; Archive builds Release
+  Vitalwire:
+    build:
+      targets:
+        Vitalwire: all
+    test:
+      targets:
+        - package: VitalCore/VitalCoreTests
+    archive:
+      config: Release

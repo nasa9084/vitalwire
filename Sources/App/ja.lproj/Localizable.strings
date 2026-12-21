@@ -1,0 +1,140 @@
+/* Home */
+"Setup" = "設定";
+"Destination" = "送り先";
+"%lld of %lld" = "%lld / %lld";
+"Health Data" = "ヘルスケアのデータ";
+"Preview What Will Be Sent" = "送る内容を見る";
+"Activity" = "記録";
+"About Vitalwire" = "Vitalwire について";
+"Not set" = "未設定";
+"Check the address" = "アドレスを確認";
+"Set a destination to start sending." = "送り先を設定すると送信を始めます。";
+"Last Sent" = "最後に送った時刻";
+"Not yet" = "まだ";
+"Health data can't be read while your iPhone is locked, so anything recorded then is sent after you unlock it." = "iPhone のロック中はヘルスケアのデータを読めないため、その間に記録された分はロック解除後に送ります。";
+"Send Now" = "今すぐ送る";
+"Send Automatically" = "自動で送る";
+"^[%lld day](inflect: true)" = "%lld日";
+"History to Send" = "送る期間";
+"Vitalwire sends new data in the background as Health updates. Data that hasn't been sent yet is sent back to the chosen number of days." = "ヘルスケアが更新されるたびに、バックグラウンドで新しいデータを送ります。まだ送っていないデータは、選んだ日数までさかのぼって送ります。";
+"The free version sends when you open the app or tap Send Now. Sending automatically and more history come with Automatic Sending." = "無料版は、アプリを開いたときと「今すぐ送る」を押したときに送ります。自動の送信と長い期間は「自動送信」で使えます。";
+"Nothing new to send." = "新しく送るデータはありません。";
+"Data points sent: %lld." = "%lld件のデータを送りました。";
+
+/* Onboarding */
+"Send Apple Health to Your Own Server" = "ヘルスケアのデータを自分のサーバーへ";
+"Vitalwire reads the Health data you choose and sends it as OpenTelemetry (OTLP) metrics to the address you enter, such as an OpenTelemetry Collector, Prometheus or Grafana Cloud." = "Vitalwire は、選んだヘルスケアのデータを読み取り、OpenTelemetry（OTLP）のメトリクスとして、入力した送り先（OpenTelemetry Collector、Prometheus、Grafana Cloud など）へ送ります。";
+"Sent only to the destination you set up. Nothing is sent to the developer or anyone else." = "送るのは設定した送り先だけです。開発者やほかの誰にも送りません。";
+"Nothing is sent until you enter a destination." = "送り先を入力するまでは何も送りません。";
+"You choose which Health data Vitalwire can read, and can change it in the Health app." = "読み取るデータは自分で選べ、あとからヘルスケアアプリで変えられます。";
+"Next, iOS asks which Health data to allow." = "次に、iOS がどのデータを許可するか尋ねます。";
+"Continue" = "続ける";
+
+/* Destination */
+"OpenTelemetry Collector" = "OpenTelemetry Collector";
+"Prometheus" = "Prometheus";
+"Grafana Cloud" = "Grafana Cloud";
+"Other" = "その他";
+"Kind" = "種類";
+"Address" = "アドレス";
+"OTLP Endpoint" = "OTLP の受け口";
+"Authentication" = "認証";
+"Method" = "方式";
+"None" = "なし";
+"Basic" = "Basic";
+"Bearer Token" = "Bearer トークン";
+"Username" = "ユーザー名";
+"Password" = "パスワード";
+"Token" = "トークン";
+"Name" = "名前";
+"Value" = "値";
+"Key" = "キー";
+"Add Header" = "ヘッダーを追加";
+"Extra Headers" = "追加のヘッダー";
+"For example X-Scope-OrgID for Mimir, or a service token for Cloudflare Access. Values are kept in the Keychain on this iPhone." = "Mimir の X-Scope-OrgID や、Cloudflare Access のサービストークンなど。値はこの iPhone のキーチェーンに保存します。";
+"Test Connection" = "接続を試す";
+"Sends a request with no data points, to check the address and the credentials." = "データを含まないリクエストを送り、アドレスと認証情報を確かめます。";
+"Add Attribute" = "属性を追加";
+"Resource Attributes" = "リソース属性";
+"Added to every request. For example user=alice when several people send to the same server." = "すべてのリクエストに付けます。家族で同じサーバーへ送るときの user=alice など。";
+"Use the collector's OTLP/HTTP receiver (port 4318 by default), with /v1/metrics at the end." = "Collector の OTLP/HTTP レシーバー（既定はポート4318）のアドレスを、末尾に /v1/metrics を付けて入れてください。";
+"Start Prometheus with --web.enable-otlp-receiver. Data recorded while the iPhone was locked arrives hours later, so also set storage.tsdb.out_of_order_time_window (for example 7d)." = "Prometheus を --web.enable-otlp-receiver を付けて起動してください。ロック中に記録されたデータは数時間遅れて届くため、storage.tsdb.out_of_order_time_window（例: 7d）も設定してください。";
+"In your Grafana Cloud stack, open the OpenTelemetry (OTLP) settings. Use the endpoint with /v1/metrics at the end, the instance ID as the username and a token as the password." = "Grafana Cloud のスタックで OpenTelemetry（OTLP）の設定を開き、エンドポイントの末尾に /v1/metrics を付けて入れてください。ユーザー名はインスタンス ID、パスワードはトークンです。";
+"Vitalwire sends OTLP/HTTP with protobuf encoding to this address." = "このアドレスへ OTLP/HTTP（protobuf）で送ります。";
+"Connected (HTTP %lld)." = "接続できました（HTTP %lld）。";
+"The server answered HTTP %lld." = "サーバーの応答は HTTP %lld でした。";
+"Enter the address of your OTLP endpoint." = "OTLP の受け口のアドレスを入れてください。";
+"The address isn't a valid URL." = "アドレスが URL の形になっていません。";
+"Use https://. Plain http:// works only for servers on your local network." = "https:// を使ってください。http:// はローカルネットワーク内のサーバーにだけ使えます。";
+
+/* Sending */
+"The iPhone is locked. Health data is sent after it's unlocked." = "iPhone がロックされています。ヘルスケアのデータはロック解除後に送ります。";
+"Couldn't read %@ from Health: %@" = "ヘルスケアから「%1$@」を読めませんでした: %2$@";
+"The server refused %lld data points of %@. They were skipped." = "サーバーが %2$@ の%1$lld件を受け付けなかったため、飛ばしました。";
+"The server said the request was too large. Sending smaller batches from now on." = "リクエストが大きすぎるとサーバーが返したため、以後は小分けにして送ります。";
+"Couldn't reach the server. Trying again later." = "サーバーにつながりませんでした。あとでもう一度送ります。";
+"The server refused the request. Check the address and the credentials." = "サーバーがリクエストを拒否しました。アドレスと認証情報を確かめてください。";
+
+/* Health data */
+"Heart" = "心臓";
+"Vitals" = "バイタル";
+"Body Measurements" = "身体測定値";
+"Sleep" = "睡眠";
+"Heart Rate" = "心拍数";
+"Resting Heart Rate" = "安静時心拍数";
+"Walking Heart Rate Average" = "歩行時平均心拍数";
+"Heart Rate Variability" = "心拍変動";
+"Blood Oxygen" = "血中酸素ウェルネス";
+"Respiratory Rate" = "呼吸数";
+"Blood Pressure (Systolic)" = "血圧（上）";
+"Blood Pressure (Diastolic)" = "血圧（下）";
+"Body Temperature" = "体温";
+"Sleeping Wrist Temperature" = "睡眠中の手首の皮膚温";
+"Blood Glucose" = "血糖値";
+"Cardio Fitness (VO2 Max)" = "心肺機能（VO2 Max）";
+"Weight" = "体重";
+"Body Fat Percentage" = "体脂肪率";
+"Body Mass Index" = "BMI";
+"Steps" = "歩数";
+"Walking + Running Distance" = "ウォーキング＋ランニングの距離";
+"Cycling Distance" = "サイクリングの距離";
+"Active Energy" = "アクティブエネルギー";
+"Resting Energy" = "安静時消費エネルギー";
+"Flights Climbed" = "上った階数";
+"Exercise Minutes" = "エクササイズ時間";
+"Stand Minutes" = "スタンド時間";
+"Include the Source" = "記録元を付ける";
+"Adds the device or app that recorded each value (such as Apple Watch) as the health.source attribute. Daily totals have no source, because Health combines them." = "値を記録した機器やアプリ（Apple Watch など）を health.source 属性に入れます。1日の合計はヘルスケアがまとめた値なので、記録元はありません。";
+"iOS doesn't tell apps which data you allowed. If a type sends nothing, check Settings > Health > Data Access & Devices > Vitalwire." = "iOS は、どのデータが許可されたかをアプリに教えません。送られない項目があれば、設定 > ヘルスケア > データアクセスとデバイス > Vitalwire を確かめてください。";
+
+/* Preview and activity */
+"^[%lld point](inflect: true)" = "%lld件";
+"Showing the latest 5." = "新しい5件を表示しています。";
+"This is what the next send includes, as OTLP metrics. Nothing is sent from this screen." = "次に送る内容を OTLP のメトリクスとして表示しています。この画面からは送りません。";
+"Preview" = "送る内容";
+"Nothing yet." = "まだありません。";
+
+/* About */
+"Privacy" = "プライバシー";
+"Vitalwire sends the Health data you choose only to the destination you set up. The developer collects nothing: no analytics, no ads, no crash reports. Your destination's password, token and headers are kept in the Keychain on this iPhone." = "Vitalwire は、選んだヘルスケアのデータを設定した送り先にだけ送ります。開発者は何も集めません（利用状況の分析、広告、クラッシュレポートもありません）。送り先のパスワード、トークン、ヘッダーはこの iPhone のキーチェーンに保存します。";
+"Privacy Policy" = "プライバシーポリシー";
+"Send Feedback" = "ご意見・不具合の報告";
+"Version" = "バージョン";
+
+/* Purchase */
+"Automatic Sending" = "自動送信";
+"The free version sends when you open the app or tap Send Now, and sends the last day. Buy once to send in the background as Health updates, and to send up to 90 days of history." = "無料版は、アプリを開いたときと「今すぐ送る」を押したときに、過去1日分を送ります。一度買うと、ヘルスケアが更新されるたびにバックグラウンドで送り、過去90日分までさかのぼって送れます。";
+"iOS keeps Health data locked while your iPhone is locked, so data recorded then is sent after you unlock it." = "iPhone のロック中は iOS がヘルスケアのデータを読めなくするため、その間に記録された分はロック解除後に送ります。";
+"Purchased. Vitalwire sends automatically." = "購入済みです。自動で送ります。";
+"Buy for %@" = "%@で購入";
+"Buy" = "購入";
+"Restore Purchases" = "購入を復元";
+"This is a one-time purchase with no subscription. On your other devices with the same Apple ID, tap Restore Purchases." = "一度きりの購入で、サブスクリプションではありません。同じ Apple ID のほかの端末では「購入を復元」を押してください。";
+"Close" = "閉じる";
+"Couldn't load the product from the App Store." = "App Store から商品を読み込めませんでした。";
+"Couldn't reach the App Store. Open this again where you have a connection." = "App Store につながりませんでした。通信できる場所でもう一度開いてください。";
+"The product hasn't loaded from the App Store yet." = "App Store から商品をまだ読み込めていません。";
+"Couldn't verify the purchase." = "購入を確認できませんでした。";
+"Waiting for the purchase to be approved. You can use it once it is." = "購入の承認待ちです。承認されると使えます。";
+"No purchase was found for this Apple ID." = "この Apple ID での購入は見つかりませんでした。";
+"Couldn't restore. Try again where you have a connection." = "復元できませんでした。通信できる場所でもう一度試してください。";
