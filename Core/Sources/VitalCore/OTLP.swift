@@ -151,12 +151,12 @@ public enum OTLPEncoder {
     static func writeKeyValue(_ attribute: Attribute, into w: inout ProtobufWriter) {
         // KeyValue: key = 1, value = 2 (AnyValue: string 1, bool 2, int 3, double 4, all in one oneof)
         w.string(1, attribute.key)
-        w.message(2) { any in
+        w.message(2) { anyValue in
             switch attribute.value {
-            case .string(let s): any.string(1, s, always: true)
-            case .bool(let b): any.bool(2, b, always: true)
-            case .int(let i): any.int64(3, i, always: true)
-            case .double(let d): any.double(4, d, always: true)
+            case .string(let s): anyValue.string(1, s, always: true)
+            case .bool(let b): anyValue.bool(2, b, always: true)
+            case .int(let i): anyValue.int64(3, i, always: true)
+            case .double(let d): anyValue.double(4, d, always: true)
             }
         }
     }

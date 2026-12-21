@@ -45,7 +45,7 @@ enum HealthTypes {
         case "blood_pressure_systolic", "blood_pressure_diastolic": return .millimeterOfMercury()
         case "body_temperature", "sleeping_wrist_temperature": return .degreeCelsius()
         case "blood_glucose": return HKUnit(from: "mg/dL")
-        case "vo2_max": return HKUnit(from: "ml/kg*min")
+        case "vo2_max": return HKUnit(from: "ml/(kg*min)")
         case "body_mass": return .gramUnit(with: .kilo)
         case "body_mass_index", "steps", "flights_climbed": return .count()
         case "distance_walking_running", "distance_cycling": return .meter()

@@ -11,7 +11,7 @@ enum BackgroundSync {
 
     /// Call before the app finishes launching
     static func register() {
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: refreshID, using: nil) { task in
+        _ = BGTaskScheduler.shared.register(forTaskWithIdentifier: refreshID, using: nil) { task in
             guard let task = task as? BGAppRefreshTask else { return }
             handle(task)
         }
