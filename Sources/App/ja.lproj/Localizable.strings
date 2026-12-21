@@ -4,7 +4,8 @@
 "%lld of %lld" = "%lld / %lld";
 "Health Data" = "ヘルスケアのデータ";
 "Preview What Will Be Sent" = "送る内容を見る";
-"Activity" = "記録";
+"Activity Log" = "記録";
+"Activity" = "アクティビティ";
 "About Vitalwire" = "Vitalwire について";
 "Not set" = "未設定";
 "Check the address" = "アドレスを確認";

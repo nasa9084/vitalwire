@@ -40,7 +40,7 @@ struct HomeView: View {
                     NavigationLink {
                         ActivityLogView()
                     } label: {
-                        Label("Activity", systemImage: "list.bullet.rectangle")
+                        Label("Activity Log", systemImage: "list.bullet.rectangle")
                     }
                     NavigationLink {
                         AboutView()

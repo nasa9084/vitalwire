@@ -147,11 +147,11 @@ struct ActivityLogView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text(entry.message)
-                        .foregroundStyle(entry.isProblem ? .orange : .primary)
+                        .foregroundStyle(entry.isProblem ? Color.orange : Color.primary)
                 }
             }
         }
-        .navigationTitle("Activity")
+        .navigationTitle("Activity Log")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

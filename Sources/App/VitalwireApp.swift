@@ -51,6 +51,17 @@ final class AppModel {
                 _settings = newValue
                 guard newValue != old else { return }
                 newValue.save()
+                // A longer history, or a type turned back on, is sent again from the start of the history,
+                // because the saved anchors only find samples added after them
+                var restart = newValue.enabledMetrics.subtracting(old.enabledMetrics)
+                if Entitlement.effectiveHistoryDays(newValue) > Entitlement.effectiveHistoryDays(old) {
+                    restart.formUnion(newValue.enabledMetrics)
+                }
+                if !restart.isEmpty {
+                    var state = SyncState.load()
+                    restart.forEach { state.reset($0) }
+                    state.save()
+                }
                 if newValue.automaticSending != old.automaticSending
                     || newValue.enabledMetrics != old.enabledMetrics
                     || newValue.destination != old.destination {

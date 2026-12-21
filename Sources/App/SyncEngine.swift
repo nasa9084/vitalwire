@@ -63,6 +63,7 @@ actor SyncEngine {
         let readable = await MainActor.run { UIApplication.shared.isProtectedDataAvailable }
         guard readable else {
             summary.stoppedBecause = String(localized: "The iPhone is locked. Health data is sent after it's unlocked.")
+            state.lastProblem = summary.stoppedBecause
             return summary
         }
 
