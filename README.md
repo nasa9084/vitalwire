@@ -49,3 +49,7 @@ Bundle ID は `tech.web-apps.vitalwire`、チーム N39449B642。iPhone のみ�
 - gzip 圧縮、送り先の複数化
 - ワークアウト、心電図
 - ショートカットで任意の数値を送るアクション（自動送信を主にし、これは後から足す）
+
+## ライセンス
+
+MIT（`LICENSE`）。
