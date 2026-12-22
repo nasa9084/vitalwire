@@ -23,10 +23,13 @@ Bundle ID は `tech.web-apps.vitalwire`、チーム N39449B642。iPhone のみ�
 
 ## ビルド
 
-ビルドは Xcode Cloud で行う（Gaudget と同じ）。GitHub Actions は使っていない。
+公開リポジトリなので、GitHub Actions の macOS ランナーを無料で使える。
+
+- **GitHub Actions（`.github/workflows/build.yml`）:** プルリクエストと main で、署名なしのシミュレーター向けビルドと `VitalCore` のテストを回す。秘密の値は使わない
+- **TestFlight への配布:** 未定（Xcode Cloud にするか、Actions に App Store Connect の API キーを入れるか）
 
 - **手元:** Mac で `xcodegen generate` して `Vitalwire.xcodeproj` を開く。テストは ⌘U（`VitalCore` のテスト）
-- **Xcode Cloud:** main が変わったときだけ動かし、Archive して TestFlight の内部テストへ送る。クローン直後に `ci_scripts/ci_post_clone.sh` が XcodeGen（版を固定し、ハッシュを確認）で `.xcodeproj` を作る
+- **Xcode Cloud（使う場合）:** main が変わったときだけ動かし、Archive して TestFlight の内部テストへ送る。クローン直後に `ci_scripts/ci_post_clone.sh` が XcodeGen（版を固定し、ハッシュを確認）で `.xcodeproj` を作る
 - バックグラウンド配信はシミュレーターでは動かないので、実機（TestFlight）で確かめる
 
 リポジトリは SHA-1 形式にしておく（SHA-256 だと Xcode Cloud を設定できなかった。Gaudget、2026-12）。
