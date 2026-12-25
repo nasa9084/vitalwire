@@ -35,7 +35,7 @@ Bundle ID は `tech.web-apps.vitalwire`、チーム N39449B642。iPhone のみ�
 
 ### TestFlight の最初の設定
 
-1. Apple Developer の Identifiers で App ID `tech.web-apps.vitalwire` を作り、HealthKit（Background Delivery つき）をオンにする
+1. Apple Developer の Identifiers で App ID `tech.web-apps.vitalwire` を作り、HealthKit をオンにする（バックグラウンド配信は App ID に項目がなく、Entitlements の設定でプロファイルに入る）
 2. App Store Connect でアプリを登録する（名前 Vitalwire、Bundle ID `tech.web-apps.vitalwire`）
 3. App Store Connect の「ユーザとアクセス → 統合 → App Store Connect API」でチームキーを「管理（Admin）」で作り、.p8 をダウンロードする
 4. GitHub の Settings → Environments で `testflight` を作り、Deployment branches を main だけにして、上の3つの secrets を入れる

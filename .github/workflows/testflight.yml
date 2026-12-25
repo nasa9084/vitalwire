@@ -6,7 +6,7 @@ name: TestFlight
 # pull request (forks included) never runs with the secrets. Other branches are skipped.
 #
 # Before it can upload (until then the job ends with a notice and does nothing):
-#   - The App ID tech.web-apps.vitalwire with HealthKit (and its background delivery) turned on,
+#   - The App ID tech.web-apps.vitalwire with HealthKit turned on (background delivery comes from the entitlements file),
 #     and the app record in App Store Connect
 #   - Three secrets in the GitHub Environment "testflight" (not repository secrets),
 #     with the Environment limited to the main branch:
