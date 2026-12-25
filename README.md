@@ -26,20 +26,20 @@ Bundle ID は `tech.web-apps.vitalwire`、チーム N39449B642。iPhone のみ�
 公開リポジトリなので、GitHub Actions の macOS ランナーを無料で使える。
 
 - **GitHub Actions（`.github/workflows/build.yml`）:** プルリクエストと main で、署名なしのシミュレーター向けビルドと `VitalCore` のテストを回す。秘密の値は使わない
-- **TestFlight への配布:** 未定（Xcode Cloud にするか、Actions に App Store Connect の API キーを入れるか）
+- **TestFlight への配布（`.github/workflows/testflight.yml`）:** main への push と手動実行で、署名して TestFlight へ送る。プルリクエストでは動かない。App Store Connect の API キーを GitHub Environment `testflight` の secrets（`ASC_KEY_ID` / `ASC_ISSUER_ID` / `ASC_KEY_P8`）に入れ、Environment を main ブランチだけに絞る。secrets がそろうまでは何もせずに終わる。ビルド番号は実行番号+1
 
 - **手元:** Mac で `xcodegen generate` して `Vitalwire.xcodeproj` を開く。テストは ⌘U（`VitalCore` のテスト）
-- **Xcode Cloud（使う場合）:** main が変わったときだけ動かし、Archive して TestFlight の内部テストへ送る。クローン直後に `ci_scripts/ci_post_clone.sh` が XcodeGen（版を固定し、ハッシュを確認）で `.xcodeproj` を作る
 - バックグラウンド配信はシミュレーターでは動かないので、実機（TestFlight）で確かめる
 
 リポジトリは SHA-1 形式にしておく（SHA-256 だと Xcode Cloud を設定できなかった。Gaudget、2026-12）。
 
-### 最初の設定（Mac と Apple Developer アカウントで）
+### TestFlight の最初の設定
 
-1. `xcodegen generate` で作ったプロジェクトを開き、実機で一度ビルドする。自動署名が App ID を登録し、HealthKit（バックグラウンド配信つき）の機能を付ける
+1. Apple Developer の Identifiers で App ID `tech.web-apps.vitalwire` を作り、HealthKit（Background Delivery つき）をオンにする
 2. App Store Connect でアプリを登録する（名前 Vitalwire、Bundle ID `tech.web-apps.vitalwire`）
-3. Xcode の Product → Xcode Cloud → Create Workflow で、GitHub の `nasa9084/vitalwire` へのアクセスを許可する
-4. ワークフロー: 開始条件は main ブランチの変更だけ、アクションは Archive（iOS、配布先 TestFlight の内部テスト）、ポストアクションは TestFlight の内部テスト
+3. App Store Connect の「ユーザとアクセス → 統合 → App Store Connect API」でチームキーを「管理（Admin）」で作り、.p8 をダウンロードする
+4. GitHub の Settings → Environments で `testflight` を作り、Deployment branches を main だけにして、上の3つの secrets を入れる
+5. Actions の TestFlight を手動で実行する
 
 ## 受け手の設定
 
