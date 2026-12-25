@@ -1,0 +1,50 @@
+---
+# Builds the app for the iOS Simulator without signing and runs the VitalCore tests.
+# Public repository, so the macOS runners are free. Nothing here signs, uploads or uses secrets
+name: Build
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # One job, so each run waits for a single macOS runner (they are in short supply;
+  # a second job in the first run was never picked up and was cancelled)
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Show the toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Test VitalCore
+        run: swift test --package-path Core
+      - name: Generate the Xcode project
+        # Same pinned, hash-checked XcodeGen as Xcode Cloud
+        env:
+          CI_PRIMARY_REPOSITORY_PATH: ${{ github.workspace }}
+        run: ci_scripts/ci_post_clone.sh
+      - name: Build for the iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Vitalwire.xcodeproj \
+            -scheme Vitalwire \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log | grep -E '(error|warning: .*Sources/|BUILD (SUCCEEDED|FAILED))' || true
+          grep -q 'BUILD SUCCEEDED' build.log
