@@ -1,3 +1,4 @@
 "CFBundleDisplayName" = "Vitalwire";
 "NSHealthShareUsageDescription" = "選んだヘルスケアのデータを読み取り、あなたが設定したサーバーへ送ります。ほかの場所には送りません。";
+"NSHealthUpdateUsageDescription" = "Vitalwireはヘルスケアにデータを書き込みません。選んだデータを読み取り、あなたが設定したサーバーへ送るだけです。";
 "NSLocalNetworkUsageDescription" = "ローカルネットワーク内のサーバーへヘルスケアのデータを送るために使います。";

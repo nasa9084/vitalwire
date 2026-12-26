@@ -44,6 +44,9 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         # Read only; the app never writes to Health
         NSHealthShareUsageDescription: Vitalwire reads the Health data you choose and sends it to the server you set up. Nothing is sent anywhere else.
+        # App Store Connect rejects an upload with the HealthKit entitlement but no update string (ITMS-90683),
+        # even though the app asks for no write access
+        NSHealthUpdateUsageDescription: Vitalwire never writes to Health. It only reads the data you choose and sends it to the server you set up.
         # Health data lives on iPhone, so the App Store offers the app only to devices with HealthKit
         UIRequiredDeviceCapabilities: [healthkit]
         # Background refresh about once an hour, besides Health's own background delivery
